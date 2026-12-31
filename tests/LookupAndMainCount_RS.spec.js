@@ -119,16 +119,6 @@ await loader2.waitFor({ state: 'hidden' });
             ]
         },
         {
-            name: 'ParyAI',
-            username: process.env.paryaaUnameClimaveneta,
-            password: process.env.paryaaPASSWORDClimaveneta,
-            mainQuery: 'Main',
-            lookupQuery: 'Lookupcount',
-            forms: [
-                'ParyAI Expenses'
-            ]
-        },
-        {
             name: 'Escube',
             username: process.env.EscubeUname,
             password: process.env.EscubePASSWORD,
