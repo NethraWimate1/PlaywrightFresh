@@ -5,16 +5,12 @@ import { DashboardPage } from '../pages/DashboardPage';
 import MailUtil from '../Utilities/MailUtil';
 
 test('Combined Lookup and Main Count Validation', async ({ browser }) => {
-
     test.setTimeout(0);
-
     const allReportRows = [];
     const failures = [];
-
     // Run validation for one customer/account
     async function validateCounts(config) {
         const page = await browser.newPage();
-
         try {
             const loginPage = new LoginPage(page);
             const reportStudioPage = new ReportStudioPage(page);
@@ -38,11 +34,7 @@ test('Combined Lookup and Main Count Validation', async ({ browser }) => {
                 config.mainQuery
             );
 
-           /* await expect(
-                page.getByText(
-                    'Loading… please enjoy this virtual cup of coffee! ☕'
-                )
-            ).toBeHidden();*/
+           
             const loader = page.getByText('Loading… please enjoy this virtual cup of coffee! ☕');
 await loader.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
 await loader.waitFor({ state: 'hidden' });
@@ -61,12 +53,6 @@ await loader.waitFor({ state: 'hidden' });
             await reportStudioPage.searchSavedQueryAndClick(
                 config.lookupQuery
             );
-
-           /* await expect(
-                page.getByText(
-                    'Loading… please enjoy this virtual cup of coffee! ☕'
-                )
-            ).toBeHidden();*/
             const loader2 = page.getByText('Loading… please enjoy this virtual cup of coffee! ☕');
 await loader2.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
 await loader2.waitFor({ state: 'hidden' });
@@ -141,7 +127,19 @@ await loader2.waitFor({ state: 'hidden' });
             forms: [
                 'ParyAI Expenses'
             ]
+        },
+        {
+            name: 'Escube',
+            username: process.env.EscubeUname,
+            password: process.env.EscubePASSWORD,
+            mainQuery: 'Main',
+            lookupQuery: 'Lookup',
+            forms: [
+                'Subcontractor Order'
+
+            ]
         }
+        
     ];
 
     // Execute all validations sequentially
